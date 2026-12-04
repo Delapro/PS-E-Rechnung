@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 <#
 .SYNOPSIS
-    DelaproERechnung: veraPDF, Mustangproject, KoSIT und E-Rechnungen.
+    PS-E-Rechnung: veraPDF, Mustangproject, KoSIT und E-Rechnungen.
 .DESCRIPTION
     Per Dot-Sourcing laden. Java 21 empfohlen; Werkzeuge werden separat installiert.
     Installationen erfolgen im Benutzerprofil, Releases werden nicht automatisch
@@ -13,7 +13,7 @@
 
 Function Get-DLPEInvoiceRoot {
     Param([String]$InstallPath)
-    if (-not $InstallPath) { $InstallPath = Join-Path $env:LOCALAPPDATA 'Delapro\ERechnung' }
+    if (-not $InstallPath) { $InstallPath = Join-Path $env:LOCALAPPDATA 'Delapro\PSERechnung' }
     $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($InstallPath)
 }
 
@@ -81,7 +81,7 @@ Function Get-DLPEInvoiceReleaseAsset {
           [String]$Tag)
     $endpoint = if ($Tag) { 'tags/' + [uri]::EscapeDataString($Tag) } else { 'latest' }
     $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/releases/$endpoint" `
-        -Headers @{ 'User-Agent' = 'Delapro-ERechnung'; Accept = 'application/vnd.github+json' } -ErrorAction Stop
+        -Headers @{ 'User-Agent' = 'PS-E-Rechnung'; Accept = 'application/vnd.github+json' } -ErrorAction Stop
     if ($release.draft -or $release.prerelease) { throw "Kein stabiles Release: $Repository" }
     $assets = @($release.assets | Where-Object { $_.name -match $Pattern })
     if ($assets.Count -ne 1) { throw "Kein eindeutiges Release-Asset fuer $Repository ($Pattern)." }
@@ -102,7 +102,7 @@ Function Save-DLPEInvoiceAsset {
 }
 
 Function New-DLPEInvoiceTemp {
-    $path = Join-Path $env:TEMP ('Delapro-ERechnung-' + [guid]::NewGuid().ToString('N'))
+    $path = Join-Path $env:TEMP ('PS-E-Rechnung-' + [guid]::NewGuid().ToString('N'))
     [void](New-Item -Path $path -ItemType Directory -ErrorAction Stop)
     $path
 }
