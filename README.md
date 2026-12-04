@@ -4,7 +4,7 @@ PowerShell-Funktionen zur lokalen Prüfung von PDF/A, PDF/UA, ZUGFeRD, Factur-X 
 
 ## Schnellstart mit DelaproInstall
 
-1. Repository `Delapro/DelaproERechnung` erstellen und diese Dateien in den Branch `master` übernehmen (oder den tatsächlichen Branch beim Laden angeben).
+1. Repository `Delapro/PS-E-Rechnung` erstellen und diese Dateien in den Branch `main` übernehmen (oder den tatsächlichen Branch beim Laden angeben).
 2. Die Funktion aus [`integration/DelaproInstall-Bootstrap.PS1`](integration/DelaproInstall-Bootstrap.PS1) in `DLPInstall.PS1` **vor `CMDLET-ENDE`** einfügen. Vorhandene Funktionen `Get-OpenJDK`, `Test-OpenJDK`, `Install-OpenJDK`, `Initialize-OpenJDK` dort belassen. Die alten veraPDF-Definitionen `Test-VeraPDF`, `Install-VeraPDF`, `Invoke-VeraPDFCheck` nach erfolgreichem Migrationstest entfernen. Die neue Datei ersetzt die bisherige `DLPInstall-ERechnung.PS1`; nicht zusätzlich laden.
 3. DelaproInstall wie gewohnt laden. Danach:
 
@@ -29,12 +29,12 @@ Für einen kontrollierten Produktionsbetrieb zuerst einen geprüften Commit oder
 . Invoke-DelaproERechnungDownloadAndInit -Ref $GepruefterCommit -SHA256 $ErwarteterHash -Offline
 ```
 
-`-Ref` und `-SHA256` sind optional. Der Standard `master` ist veränderlich und sollte nicht ungeprüft in administrativen Produktionssitzungen ausgeführt werden. Der Bootstrap prüft die Syntax vor dem Laden; das ist keine Sicherheitsprüfung. Das Skript wird im Benutzerprofil zwischengespeichert, nicht im aktuellen Arbeitsverzeichnis. Bei Downloadfehler wird nicht stillschweigend eine alte Kopie geladen.
+`-Ref` und `-SHA256` sind optional. Der Standard `main` ist veränderlich und sollte nicht ungeprüft in administrativen Produktionssitzungen ausgeführt werden. Der Bootstrap prüft die Syntax vor dem Laden; das ist keine Sicherheitsprüfung. Das Skript wird im Benutzerprofil zwischengespeichert, nicht im aktuellen Arbeitsverzeichnis. Bei Downloadfehler wird nicht stillschweigend eine alte Kopie geladen.
 
 ## Ohne DelaproInstall
 
 ```powershell
-. .\DLPERechnung.PS1
+. .\PS-E-Rechnung.PS1
 # Java 21 muss bereits installiert sein; JAVA_HOME oder PATH setzen
 Initialize-ERechnung -InstallMissing -Verbose
 ```
