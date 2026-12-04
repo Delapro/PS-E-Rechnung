@@ -1,4 +1,4 @@
-# DelaproERechnung
+# PS-E-Rechnung
 
 PowerShell-Funktionen zur lokalen Prüfung von PDF/A, PDF/UA, ZUGFeRD, Factur-X und XRechnung. Eigenständiges Schwesterprojekt von [DelaproInstall](https://github.com/Delapro/DelaproInstall). Windows PowerShell 5.1 und PowerShell 7 unter Windows sind die Zielplattformen; Java 21 LTS wird empfohlen.
 
