@@ -586,7 +586,7 @@ Function Get-DLPEInvoiceInformationFromXml {
             |
             $path/descendant-or-self::*/@*[local-name()='Version' and namespace-uri()='$uri']
         )
-        "@
+"@
         
                 $profileXPath = @"
         string(
@@ -594,7 +594,7 @@ Function Get-DLPEInvoiceInformationFromXml {
             |
             $path/descendant-or-self::*/@*[local-name()='ConformanceLevel' and namespace-uri()='$uri']
         )
-        "@
+"@
         
                 $v = ([string]$navigator.Evaluate($versionXPath)).Trim()
                 $c = ([string]$navigator.Evaluate($profileXPath)).Trim()
