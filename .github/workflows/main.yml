@@ -1,0 +1,18 @@
+name: PowerShell smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse and test
+        shell: ${{ matrix.shell }}
+        run: ./tests/Smoke.Tests.PS1
