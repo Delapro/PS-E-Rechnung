@@ -1,0 +1,6 @@
+DelaproERechnung
+Copyright 2026 Delapro.
+
+This repository contains independent PowerShell orchestration code only.
+It downloads and executes unmodified third-party software separately.
+See THIRD-PARTY-NOTICES.md for links and applicable licenses.

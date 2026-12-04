@@ -1,0 +1,9 @@
+*.jar
+*.zip
+*.pdf
+*.log
+*-report.xml
+*-report.html
+/reports/
+/downloads/
+/.cache/
