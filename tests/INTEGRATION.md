@@ -3,7 +3,7 @@
 Ziel: Windows 11, PowerShell 5.1 und 7, Java 21. In einem Testbenutzerprofil, nicht auf einem produktiven Rechnungsserver ausführen.
 
 1. `tests/Smoke.Tests.PS1` ausführen; GitHub Actions muss für beide Shells erfolgreich sein.
-2. `. .\DLPERechnung.PS1`; `Initialize-ERechnung -InstallMissing -Verbose`. Alle drei Statuswerte müssen True sein. Erneut aufrufen und sicherstellen, dass vorhandene Werkzeuge nicht neu installiert werden. Auch bestehendes `%USERPROFILE%\veraPDF` testen.
+2. `. .\PS-E-Rechnung.PS1`; `Initialize-ERechnung -InstallMissing -Verbose`. Alle drei Statuswerte müssen True sein. Erneut aufrufen und sicherstellen, dass vorhandene Werkzeuge nicht neu installiert werden. Auch bestehendes `%USERPROFILE%\veraPDF` testen.
 3. Original-Testdateien aus folgenden Sammlungen laden, nicht in dieses Repo übernehmen:
    - https://github.com/veraPDF/veraPDF-corpus
    - https://github.com/ZUGFeRD/corpus
