@@ -1,0 +1,47 @@
+name: E-Rechnung integration tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'PS-E-Rechnung.PS1'
+      - 'tests/Integration.Tests.PS1'
+      - '.github/workflows/integration.yml'
+  pull_request:
+    paths:
+      - 'PS-E-Rechnung.PS1'
+      - 'tests/Integration.Tests.PS1'
+      - '.github/workflows/integration.yml'
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Windows / PowerShell 7 / Java 21
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - name: Install validators and run integration tests
+        shell: pwsh
+        run: |
+          ./tests/Integration.Tests.PS1 -ReportDirectory (Join-Path $env:RUNNER_TEMP 'erechnung-reports') -Verbose
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erechnung-integration-reports
+          path: ${{ runner.temp }}/erechnung-reports/
+          if-no-files-found: warn
+          retention-days: 7
