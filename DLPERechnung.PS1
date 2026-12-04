@@ -563,18 +563,71 @@ Function Get-DLPEInvoiceInformationFromXml {
         $format='ZUGFeRD/Factur-X'; $version=if($family -eq 'zugferd.de:2p0'){'2.0'}else{'1.0'}; $source='GuidelineID (family)'
     } elseif ($id -eq 'urn:cen.eu:en16931:2017') { $format='EN16931'; $profile='EN 16931' }
     elseif ($id -match '^urn:ferd:CrossIndustryDocument:invoice:1p0:(basic|comfort|extended)$' -and $syntax -eq 'CII') { $format='ZUGFeRD'; $profile=$Matches[1].ToUpperInvariant(); $version='1.0'; $source='GuidelineID' }
-    $xmpVersion=$null; $xmpProfile=$null; $xmpNamespace=$null
-    if ($VeraReport) {
-        $namespaces=@('urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#','urn:zugferd:pdfa:CrossIndustryDocument:invoice:2p0#','urn:ferd:pdfa:CrossIndustryDocument:invoice:1p0#')
-        foreach ($uri in $namespaces) {
-            $path='//*[local-name()="xmpPackage"]//*'
-            $v=$VeraReport.SelectSingleNode("$path/*[local-name()='Version' and namespace-uri()='$uri'] | $path/@*[local-name()='Version' and namespace-uri()='$uri']")
-            $c=$VeraReport.SelectSingleNode("$path/*[local-name()='ConformanceLevel' and namespace-uri()='$uri'] | $path/@*[local-name()='ConformanceLevel' and namespace-uri()='$uri']")
-            if ($v -or $c) { $xmpNamespace=$uri; if($v){$xmpVersion=$v.InnerText}; if($c){$xmpProfile=$c.InnerText}; break }
+        $xmpVersion = $null
+        $xmpProfile = $null
+        $xmpNamespace = $null
+        
+        if ($null -ne $VeraReport) {
+        
+            $namespaces = @(
+                'urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#'
+                'urn:zugferd:pdfa:CrossIndustryDocument:invoice:2p0#'
+                'urn:ferd:pdfa:CrossIndustryDocument:invoice:1p0#'
+            )
+        
+            $navigator = $VeraReport.CreateNavigator()
+            $path = "//*[local-name()='xmpPackage']"
+        
+            foreach ($uri in $namespaces) {
+        
+                $versionXPath = @"
+        string(
+            $path/descendant::*[local-name()='Version' and namespace-uri()='$uri']
+            |
+            $path/descendant-or-self::*/@*[local-name()='Version' and namespace-uri()='$uri']
+        )
+        "@
+        
+                $profileXPath = @"
+        string(
+            $path/descendant::*[local-name()='ConformanceLevel' and namespace-uri()='$uri']
+            |
+            $path/descendant-or-self::*/@*[local-name()='ConformanceLevel' and namespace-uri()='$uri']
+        )
+        "@
+        
+                $v = ([string]$navigator.Evaluate($versionXPath)).Trim()
+                $c = ([string]$navigator.Evaluate($profileXPath)).Trim()
+        
+                if ($v -or $c) {
+        
+                    $xmpNamespace = $uri
+        
+                    if ($v) {
+                        $xmpVersion = $v
+                    }
+        
+                    if ($c) {
+                        $xmpProfile = $c
+                    }
+        
+                    break
+                }
+            }
+        
+            if ($format -eq 'EN16931' -and
+                $syntax -eq 'CII' -and $xmpNamespace) {
+        
+                $format = 'ZUGFeRD/Factur-X'
+            }
+        
+            if (-not $version -and $xmpVersion -and
+                $format -eq 'ZUGFeRD/Factur-X') {
+        
+                $version = $xmpVersion
+                $source = 'XMP (declared)'
+            }
         }
-        if ($format -eq 'EN16931' -and $syntax -eq 'CII' -and $xmpNamespace) { $format='ZUGFeRD/Factur-X' }
-        if (-not $version -and $xmpVersion -and $format -eq 'ZUGFeRD/Factur-X') { $version=$xmpVersion; $source='XMP (declared)' }
-    }
     [pscustomobject]@{Container=$Container; Format=$format; Syntax=$syntax; Profile=$profile; DeclaredVersion=$version; VersionSource=$source; ExactReleaseVersion=$null; VersionFamily=$(if($id -match 'factur-x\.eu:1p0' -or $xmpNamespace -match 'factur-x:'){'Factur-X 1.x / ZUGFeRD 2.x'} elseif($id -match 'zugferd\.de:2p0'){'ZUGFeRD 2.0'}); CvdVersion=$(if($id -match 'cvd_(\d+(?:\.\d+)+)'){$Matches[1]}); GuidelineID=$id; BusinessProcessID=$process; XmpVersion=$xmpVersion; XmpProfile=$xmpProfile; XmpNamespace=$xmpNamespace; DocumentType=$root.LocalName}
 }
 
