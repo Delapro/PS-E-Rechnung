@@ -7,7 +7,7 @@ foreach ($file in (Get-ChildItem -LiteralPath $root -Recurse -Filter '*.PS1')) {
     $null=[System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
     if ($errors.Count) { throw "$($file.Name): $($errors -join '; ')" }
 }
-. (Join-Path $root 'DLPERechnung.PS1')
+. (Join-Path $root 'PS-E-Rechnung.PS1')
 function Assert-Equal($Actual,$Expected,[string]$Label) { if ($Actual -ne $Expected) { throw "$Label`: expected '$Expected', got '$Actual'" } }
 function Get-TestCII([string]$ID) {
     Read-DLPEInvoiceXml -Text @"
